@@ -125,6 +125,18 @@ CSV ──cargarCSV──► ArrayList<Cliente> ──(operaciones)──► Arr
 
 Al salir del programa no hace falta guardar nada más: ya se guardó después de cada cambio.
 
+## Usuario admin
+#### Usuario para ver la informacion de todos los demas usuarios.
+
+USUARIO
+admin
+
+CONTRASEÑA
+admin123
+
+NÚMERO DE CUENTA
+999999
+
 ## Notas
 
 - Las contraseñas se guardan en **texto plano** en el CSV. Es aceptable para un proyecto académico, pero no para uso real.
