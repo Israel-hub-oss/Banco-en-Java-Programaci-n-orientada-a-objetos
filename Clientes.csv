@@ -1,0 +1,2 @@
+Nombre,Direccion,Telefono,RFC,Cuenta,Saldo,Deuda,Usuario,Contrasena,Rol
+"Administrador","Sistema","0000000000","ADMIN",999999,0.0,0.0,"admin","admin123","ADMIN"

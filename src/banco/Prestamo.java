@@ -1,4 +1,7 @@
+package banco;
+
 public class Prestamo {
+
     public static double calcularCuota(double monto, int meses, double tasaAnual) {
         double tasaMensual = tasaAnual / 12 / 100;
         return (monto * tasaMensual) / (1 - Math.pow(1 + tasaMensual, -meses));
@@ -12,7 +15,7 @@ public class Prestamo {
         double seguro = monto * 0.01;
         double pagoTotal = cuota + seguro;
 
-        System.out.println("\\n--- Resumen del Prestamo ---");
+        System.out.println("\n--- Resumen del Prestamo ---");
         System.out.printf("Monto solicitado: $%.2f%n", monto);
         System.out.println("Plazo: " + meses + " meses");
         System.out.printf("Tasa anual: %.2f%%%n", tasaAnual);
@@ -27,8 +30,10 @@ public class Prestamo {
         double cuota = calcularCuota(monto, meses, tasaAnual);
         double saldo = monto;
         double tasaMensual = tasaAnual / 12 / 100;
+        double seguro = monto * 0.01;
+        double pagoTotal = cuota + seguro;
 
-        System.out.println("\\n--- Tabla de Amortizacion ---");
+        System.out.println("\n--- Tabla de Amortizacion ---");
         System.out.printf("%-5s | %10s | %13s | %8s | %12s | %12s%n",
                 "Mes", "Interes", "Amortizacion", "Seguro", "Pago Total", "Saldo");
         System.out.println("--------------------------------------------------------------------------");
@@ -36,8 +41,6 @@ public class Prestamo {
         for (int i = 1; i <= meses; i++) {
             double interes = saldo * tasaMensual;
             double amort = cuota - interes;
-            double seguro = monto * 0.01;
-            double pagoTotal = cuota + seguro;
             saldo -= amort;
 
             if (saldo < 0) {

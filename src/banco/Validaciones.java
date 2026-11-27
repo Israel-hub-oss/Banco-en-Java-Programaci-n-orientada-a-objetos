@@ -1,3 +1,5 @@
+package banco;
+
 import java.util.Scanner;
 
 public class Validaciones {
@@ -37,6 +39,7 @@ public class Validaciones {
                     return numero;
                 }
             } catch (NumberFormatException e) {
+                // se muestra el mensaje de error abajo
             }
             System.out.println("ERROR. Debe ingresar un numero valido mayor a 0.");
         }
@@ -72,7 +75,7 @@ public class Validaciones {
     public String longitud(int limiteMin, int limiteMax, String mensaje) {
         while (true) {
             System.out.print(mensaje);
-            String entrada = sc.nextLine();
+            String entrada = sc.nextLine().trim();
 
             if (entrada.length() >= limiteMin && entrada.length() <= limiteMax) {
                 return entrada;
