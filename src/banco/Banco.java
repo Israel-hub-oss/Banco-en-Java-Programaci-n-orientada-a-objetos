@@ -238,6 +238,7 @@ public class Banco {
         } else {
             System.out.println("Monto invalido.");
         }
+        Historial.registrar(c.cuenta.numero, Historial.DEPOSITO, monto, c.cuenta.saldo, "Autodeposito");
     }
 
     private void listado(Cliente c) {
@@ -284,6 +285,7 @@ public class Banco {
         } else {
             System.out.println("Prestamo cancelado.");
         }
+        Historial.registrar(cliente.cuenta.numero, Historial.PRESTAMO, monto, cliente.cuenta.saldo, "Plazo: " + meses + " meses");
     }
 
     private void abonar(Cliente cliente) {
@@ -312,12 +314,14 @@ public class Banco {
                 System.out.printf("Nuevo saldo disponible: $%.2f%n", cliente.cuenta.saldo);
                 System.out.printf("Capital restante: $%.2f%n", cliente.cuenta.deuda);
                 ArchivoCSV.guardarCSV(clientes);
+                Historial.registrar(cliente.cuenta.numero, Historial.ABONO, monto, cliente.cuenta.saldo, "Interes cubierto: " + String.format("%.2f", interes));
             } else {
                 System.out.println("El monto ingresado no cubre ni los intereses. Pago rechazado.");
             }
         } else {
             System.out.println("Saldo insuficiente.");
         }
+        
     }
 
     private void transferir(Cliente origen) {
