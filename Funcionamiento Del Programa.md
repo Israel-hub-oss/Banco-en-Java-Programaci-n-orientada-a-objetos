@@ -125,6 +125,100 @@ CSV ──cargarCSV──► ArrayList<Cliente> ──(operaciones)──► Arr
 
 Al salir del programa no hace falta guardar nada más: ya se guardó después de cada cambio.
 
+## Historial de movimientos
+
+Cada cuenta registra un historial de sus movimientos (depósitos, préstamos, abonos y transferencias) en su propio archivo CSV. Este módulo no modifica el `Clientes.csv`.
+
+### Clases nuevas
+
+| Clase | Descripción |
+|---|---|
+| `Movimiento` | Representa un registro del historial: ID de registro, cuenta, fecha y hora, tipo, monto, saldo resultante y detalle. |
+| `Historial` | Escribe y lee los archivos de historial, y controla quién puede consultarlos. |
+
+### Archivos generados
+
+Cada cuenta tiene su archivo en la carpeta `Historial/`, que se crea automáticamente con el primer movimiento de esa cuenta:
+
+```
+Historial/Historial_<numeroCuenta>.csv
+```
+
+Columnas:
+
+```
+IDRegistro,Cuenta,FechaHora,Tipo,Monto,SaldoResultante,Detalle
+```
+
+Los movimientos se **agregan al final** del archivo, sin reescribirlo.
+
+### Tipos de movimiento
+
+| Constante | Descripción |
+|---|---|
+| `DEPOSITO` | Autodepósito a la propia cuenta. |
+| `PRESTAMO` | Préstamo otorgado. |
+| `ABONO` | Abono a un préstamo. |
+| `TRANSFERENCIA_ENVIADA` | Dinero enviado a otra cuenta. |
+| `TRANSFERENCIA_RECIBIDA` | Dinero recibido de otra cuenta. |
+
+Una transferencia genera **dos registros**: uno en el archivo de la cuenta de origen y otro en el de la cuenta de destino.
+
+### Métodos de `Historial`
+
+| Método | Qué hace |
+|---|---|
+| `registrar(cuenta, tipo, monto, saldoResultante, detalle)` | Agrega un movimiento al archivo de la cuenta. Calcula solo el siguiente ID de registro. |
+| `obtener(solicitante, numeroCuenta)` | Devuelve la lista de movimientos de una cuenta, verificando el acceso. |
+| `obtenerTodos(solicitante, clientes)` | Devuelve el historial de todos los clientes en orden cronológico. Solo para el administrador. |
+| `imprimir(movimientos)` | Muestra una lista de movimientos en consola en forma de tabla. |
+
+### Verificaciones
+
+**Al leer cada fila del archivo:**
+
+- **ID de usuario:** la columna `Cuenta` debe coincidir con la cuenta dueña del archivo. Si no, la fila se avisa y se omite.
+- **ID de registro:** debe ser consecutivo (1, 2, 3...) dentro del archivo. Una fila repetida, saltada o editada a mano se avisa y se omite.
+
+**Control de acceso:**
+
+- Un **cliente** solo puede consultar el historial de **su propia cuenta**.
+- El **administrador** puede consultar la cuenta que quiera y el historial general.
+
+### Integración con `Banco`
+
+Es la única clase existente que se modifica. Las demás (`Cliente`, `Cuenta`, `ArchivoCSV`, `Prestamo`, `Validaciones`, `Iniciar_sesion`) quedan intactas.
+
+**1. Registrar el movimiento al final de cada operación:**
+
+| Método | Movimiento registrado |
+|---|---|
+| `depositar` | `DEPOSITO` en la cuenta del cliente. |
+| `prestamo` | `PRESTAMO` con el plazo en el detalle. |
+| `abonar` | `ABONO` con el interés cubierto en el detalle. |
+| `transferir` | `TRANSFERENCIA_ENVIADA` (origen) y `TRANSFERENCIA_RECIBIDA` (destino). |
+
+**2. Nuevas opciones en los menús:**
+
+```java
+// menuCliente: "Ver mi historial"
+Historial.imprimir(Historial.obtener(cliente, cliente.cuenta.numero));
+
+// menuAdmin: "Historial de una cuenta"
+int numero = validar.leerEntero("Ingrese numero de cuenta: ");
+Historial.imprimir(Historial.obtener(admin, numero));
+
+// menuAdmin: "Historial general"
+Historial.imprimir(Historial.obtenerTodos(admin, clientes));
+```
+
+### Notas
+
+- **Transferencias:** escriben en dos archivos. Si falla la segunda escritura (disco lleno, archivo bloqueado), el historial queda desbalanceado aunque el dinero sí se movió.
+- **Cuentas existentes:** no tienen historial retroactivo; este comienza desde su primer movimiento después de activar la función.
+- **Control de versiones:** conviene agregar `Historial/` y `Clientes.csv` al `.gitignore` para no subir datos de clientes al repositorio.
+
+
 ## Usuario admin
 #### Usuario para ver la informacion de todos los demas usuarios.
 
