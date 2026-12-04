@@ -234,10 +234,8 @@ USUARIO
 admin
 
 CONTRASEÑA
-admin123
+0000
 
-NÚMERO DE CUENTA
-999999
 
 ## Notas
 
