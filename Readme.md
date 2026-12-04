@@ -1,6 +1,14 @@
+
+
+
 # Simulador Bancario en Java
 
 Simulador de banco en consola con clientes, administrador, préstamos y persistencia en un archivo CSV.
+
+Integrantes:
+Alondra Muñoz Briones
+Israel Padilla Muñoz
+Emiliano Garcia Darey
 
 ## Idea general
 
